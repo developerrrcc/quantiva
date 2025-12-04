@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar Cuenta - Quantiva</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0e0f12;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Suave animación de entrada */
+        .fade-in {
+            animation: fadeIn 1s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            background: rgba(20, 22, 28, 0.85);
+            padding: 35px;
+            width: 370px;
+            border-radius: 16px;
+            box-shadow: 0 0 25px rgba(0,122,255,0.15);
+            backdrop-filter: blur(6px);
+            color: white;
+            text-align: center;
+        }
+
+        .logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .logo img {
+            width: 40px;
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 8px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        p {
+            margin-top: 0;
+            color: #a9a9a9;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 18px;
+        }
+
+        label {
+            font-size: 14px;
+            color: #c7c7c7;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border-radius: 10px;
+            border: 1px solid #2a2d35;
+            font-size: 15px;
+            background: #14161c;
+            color: white;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #3b82f6;
+            outline: none;
+            box-shadow: 0 0 6px rgba(59,130,246,0.6);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #3b82f6;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #2563eb;
+        }
+
+        .links {
+            margin-top: 20px;
+        }
+
+        .links a {
+            color: #3b82f6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 450px) {
+            .container {
+                width: 90%;
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container fade-in">
+        <div class="logo">
+            <img src="./assets/images/AA Q/Icon.png" />
+            <span style="font-weight:bold;">Quantiva Capital</span>
+        </div>
+
+        <h2>Recuperar Cuenta</h2>
+        <p>Ingresa tu correo y te enviaremos instrucciones para restablecer tu contraseña.</p>
+
+        <form>
+            <div class="input-group">
+                <label for="email">Correo electrónico</label>
+                <input type="email" id="email" required placeholder="tucorreo@example.com" />
+            </div>
+
+            <button type="submit">Enviar enlace</button>
+        </form>
+
+        <div class="links">
+            <a href="login.html">← Volver al Login</a>
+        </div>
+    </div>
+
+</body>
+</html>

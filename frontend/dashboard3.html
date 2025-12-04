@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard – Quantiva Capital</title>
+
+<style>
+    :root {
+        --primary: #0ea5e9;       /* azul cian moderno */
+        --primary-dark: #0284c7;  /* azul petróleo */
+        --bg-dark: #0b0e13;       /* fondo premium */
+        --bg-card: #11151d;       /* tarjetas */
+        --text-light: #d4d7de;    /* texto suave */
+        --text-muted: #8b92a3;
+        --radius: 16px;
+    }
+
+    body {
+        margin: 0;
+        font-family: "Segoe UI", Roboto, sans-serif;
+        background: var(--bg-dark);
+        color: var(--text-light);
+    }
+
+    /* LAYOUT */
+    .layout {
+        display: flex;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+        width: 270px;
+        background: #0d1117;
+        padding: 30px 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-right: 1px solid rgba(255,255,255,0.05);
+        animation: fadeIn 0.4s ease;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 22px;
+        font-weight: bold;
+        color: var(--primary);
+    }
+
+    .logo img {
+        width: 42px;
+    }
+
+    .menu {
+        margin-top: 25px;
+    }
+
+    .menu a {
+        display: block;
+        padding: 14px 18px;
+        margin: 6px 0;
+        border-radius: var(--radius);
+        text-decoration: none;
+        color: var(--text-muted);
+        font-size: 15px;
+        transition: 0.25s ease;
+    }
+
+    .menu a:hover {
+        background: rgba(14,165,233,0.12);
+        color: var(--primary);
+        transform: translateX(6px);
+    }
+
+    .menu .active {
+        background: rgba(14,165,233,0.16);
+        color: var(--primary);
+        font-weight: 600;
+    }
+
+    .logout {
+        color: var(--text-muted);
+        text-decoration: none;
+        text-align: center;
+        padding: 12px 0;
+        display: block;
+        transition: 0.3s;
+    }
+
+    .logout:hover {
+        color: var(--primary);
+    }
+
+    /* CONTENT */
+    .content {
+        flex: 1;
+        padding: 25px 35px;
+        overflow-y: auto;
+        animation: fadeIn 0.4s ease;
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 28px;
+    }
+
+    .header h2 {
+        margin: 0;
+        font-size: 30px;
+        font-weight: 700;
+        color: white;
+    }
+
+    .user {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 16px;
+    }
+
+    .user img {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: 2px solid var(--primary);
+    }
+
+    /* CARDS */
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+    }
+
+    .card {
+        background: var(--bg-card);
+        padding: 24px;
+        border-radius: var(--radius);
+        box-shadow: 0 3px 18px rgba(0,0,0,0.35);
+        border: 1px solid rgba(255,255,255,0.04);
+        transition: 0.25s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-6px);
+        background: #141821;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+
+    .card h3 {
+        margin: 0;
+        font-size: 15px;
+        color: var(--text-muted);
+    }
+
+    .value {
+        margin-top: 10px;
+        font-size: 30px;
+        font-weight: 700;
+        color: white;
+    }
+
+    .positive { color: #16c47f; }
+    .negative { color: #ff5757; }
+
+    /* CHART */
+    .chart {
+        margin-top: 32px;
+        background: var(--bg-card);
+        padding: 28px;
+        border-radius: var(--radius);
+        border: 1px solid rgba(255,255,255,0.05);
+        box-shadow: 0 3px 18px rgba(0,0,0,0.35);
+    }
+
+    .chart-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        color: white;
+    }
+
+    .fake-chart {
+        height: 200px;
+        border-radius: var(--radius);
+        background: linear-gradient(180deg, var(--primary-dark), transparent);
+        opacity: 0.45;
+    }
+
+    /* TABLE */
+    .table-container {
+        background: var(--bg-card);
+        margin-top: 30px;
+        padding: 25px;
+        border-radius: var(--radius);
+        box-shadow: 0 3px 18px rgba(0,0,0,0.35);
+        border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        color: var(--text-light);
+    }
+
+    thead {
+        background: rgba(255,255,255,0.04);
+    }
+
+    th, td {
+        padding: 14px;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+        font-size: 15px;
+    }
+
+    th {
+        color: var(--text-muted);
+        font-weight: 600;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 900px) {
+        .sidebar { display: none; }
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div>
+            <div class="logo">
+                <img src="./assets/images/AA Q/Icon.png">
+                Quantiva
+            </div>
+
+            <div class="menu">
+                <a class="active" href="#">Dashboard</a>
+                <a href="#">Inversiones</a>
+                <a href="#">Movimientos</a>
+                <a href="#">Riesgo</a>
+                <a href="#">Perfil</a>
+                <a href="#">Configuración</a>
+            </div>
+        </div>
+
+        <a href="#" class="logout">Cerrar sesión</a>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+        <!-- HEADER -->
+        <div class="header">
+            <h2>Panel General</h2>
+
+            <div class="user">
+                <span>Rolin</span>
+                <img src="https://i.pravatar.cc/300">
+            </div>
+        </div>
+
+        <!-- CARDS -->
+        <div class="cards">
+            <div class="card">
+                <h3>Saldo Total</h3>
+                <div class="value">S/ 12,450.00</div>
+            </div>
+
+            <div class="card">
+                <h3>Rentabilidad Mensual</h3>
+                <div class="value positive">+ 4.8%</div>
+            </div>
+
+            <div class="card">
+                <h3>Rendimiento Anual</h3>
+                <div class="value positive">+ 12.4%</div>
+            </div>
+
+            <div class="card">
+                <h3>Movimientos</h3>
+                <div class="value">86</div>
+            </div>
+        </div>
+
+        <!-- CHART -->
+        <div class="chart">
+            <div class="chart-title">Rendimiento de la Cuenta</div>
+            <div class="fake-chart"></div>
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-container">
+            <h3 style="margin-top:0;">Últimos Movimientos</h3>
+
+            <table>
+                <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Descripción</th>
+                    <th>Monto</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr>
+                    <td>27/11/2025</td>
+                    <td>Depósito automático</td>
+                    <td class="positive">+ S/ 350.00</td>
+                </tr>
+                <tr>
+                    <td>26/11/2025</td>
+                    <td>Rendimiento diario</td>
+                    <td class="positive">+ S/ 14.75</td>
+                </tr>
+                <tr>
+                    <td>25/11/2025</td>
+                    <td>Retiro</td>
+                    <td class="negative">- S/ 200.00</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

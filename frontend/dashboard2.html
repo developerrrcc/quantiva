@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Quantiva Capital</title>
+
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --dark: #0d1117;
+            --sidebar-bg: #0c0f14;
+            --text-light: #c7ced9;
+            --card-bg: #ffffff;
+            --radius: 14px;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Roboto, sans-serif;
+            background: #eef2f8;
+            color: #21242a;
+        }
+
+        /* LAYOUT */
+        .layout {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 270px;
+            background: var(--sidebar-bg);
+            color: white;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .logo img {
+            width: 42px;
+        }
+
+        .menu {
+            margin-top: 25px;
+        }
+
+        .menu a {
+            display: block;
+            padding: 14px 18px;
+            margin: 6px 0;
+            border-radius: var(--radius);
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 15px;
+            transition: 0.25s ease;
+        }
+
+        .menu a:hover {
+            background: rgba(255,255,255,0.05);
+            transform: translateX(6px);
+            color: white;
+        }
+
+        .menu .active {
+            background: rgba(255,255,255,0.08);
+            color: white;
+            font-weight: 600;
+        }
+
+        /* CONTENT */
+        .content {
+            flex: 1;
+            padding: 25px 35px;
+            overflow-y: auto;
+            animation: fadeIn 0.4s ease;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .header h2 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 16px;
+        }
+
+        .user img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid #d6d9de;
+        }
+
+        /* CARDS */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+            transition: 0.2s;
+            border: 1px solid #e8ebef;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .card h3 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 600;
+            color: #6e737c;
+        }
+
+        .card .value {
+            margin-top: 10px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .positive { color: #16b36a; }
+        .negative { color: #e54747; }
+
+        /* CHART BOX */
+        .chart {
+            background: white;
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: var(--radius);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+        }
+
+        .chart-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .fake-line {
+            height: 200px;
+            background: linear-gradient(180deg, var(--primary), transparent);
+            opacity: 0.35;
+            border-radius: var(--radius);
+        }
+
+        /* TABLE */
+        .table-container {
+            background: white;
+            margin-top: 30px;
+            padding: 22px;
+            border-radius: var(--radius);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+
+        thead {
+            background: #f2f4f8;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #e6e9ef;
+        }
+
+        th {
+            font-weight: 700;
+            color: #555;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 900px) {
+            .sidebar { display: none; }
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div>
+            <div class="logo">
+                <img src="./assets/images/AA Q/Icon.png">
+                Quantiva
+            </div>
+
+            <div class="menu">
+                <a class="active" href="#">Dashboard</a>
+                <a href="#">Inversiones</a>
+                <a href="#">Movimientos</a>
+                <a href="#">Perfil</a>
+                <a href="#">Configuración</a>
+                <a href="#">Soporte</a>
+            </div>
+        </div>
+
+        <a href="#" style="color:#8992a3; text-decoration:none; font-size:14px;">Cerrar sesión</a>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+        <!-- HEADER -->
+        <div class="header">
+            <h2>Panel General</h2>
+
+            <div class="user">
+                <span>Rolin</span>
+                <img src="https://i.pravatar.cc/300">
+            </div>
+        </div>
+
+        <!-- CARDS -->
+        <div class="cards">
+            <div class="card">
+                <h3>Saldo Total</h3>
+                <div class="value">S/ 12,450.00</div>
+            </div>
+
+            <div class="card">
+                <h3>Rentabilidad Mensual</h3>
+                <div class="value positive">+ 4.8%</div>
+            </div>
+
+            <div class="card">
+                <h3>Rendimiento Anual</h3>
+                <div class="value positive">+ 12.4%</div>
+            </div>
+
+            <div class="card">
+                <h3>Movimientos</h3>
+                <div class="value">86</div>
+            </div>
+        </div>
+
+        <!-- CHART -->
+        <div class="chart">
+            <div class="chart-title">Rendimiento de la Cuenta</div>
+            <div class="fake-line"></div>
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-container">
+            <h3>Últimos Movimientos</h3>
+
+            <table>
+                <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Descripción</th>
+                    <th>Monto</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr>
+                    <td>27/11/2025</td>
+                    <td>Depósito automático</td>
+                    <td class="positive">+ S/ 350.00</td>
+                </tr>
+                <tr>
+                    <td>26/11/2025</td>
+                    <td>Rendimiento diario</td>
+                    <td class="positive">+ S/ 14.75</td>
+                </tr>
+                <tr>
+                    <td>25/11/2025</td>
+                    <td>Retiro</td>
+                    <td class="negative">- S/ 200.00</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
